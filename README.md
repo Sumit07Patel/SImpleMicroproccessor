@@ -53,7 +53,7 @@ A small single-cycle CPU built from separate, reusable modules used in different
 That's the 8 required arithmetic/logic operations plus 4 data-transfer
 operations (`MOV`, `LOAD`, `STORE`, `LOADI`).
 
-## How it fits together
+## Integration of seprate modules
 
 `cpu_top.v` reads the current instruction from `rom.v` at the address
 given by `program_counter.v`, decodes it in `control_unit.v`, reads
@@ -66,7 +66,7 @@ Note: the ROM and RAM are read *synchronously* (registered output),
 which is what lets Vivado map them onto Block RAM instead of
 distributed logic — the standard approach for FPGA memories.
 
-## Using this in Vivado
+## How to run and verify on Vivado?
 
 1. Create a new RTL project.
 2. Add all seven `.v` design files (`program_counter.v`, `rom.v`,
